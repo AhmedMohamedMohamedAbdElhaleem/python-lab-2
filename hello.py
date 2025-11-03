@@ -473,3 +473,52 @@ class Product:
         return False
 
 
+
+
+
+
+class Review:
+    def __init__(self, user, rating, comment):
+        self.user = user
+        self.rating = rating
+        self.comment = comment
+
+    def is_positive():
+        return self.rating >= 4
+    
+
+class ProductWithReviews(Product):
+    def __init__(self, product_id, name, price, stock, category, reviews=None):
+        super().__init__(product_id, name, price, stock, category)
+        self.reviews = reviews
+
+    def add_review(self, review):
+        self.reviews.append(review)
+
+    def average_rating(self):
+        if not self.reviews:
+            return 0
+        total = sum(review.rating for review in self.reviews)
+        return total / len(self.reviews)
+
+    def get_review_summary():
+        summary = {"positive": 0, "negative": 0}
+        for review in self.reviews:
+            if review.is_positive():
+                summary["positive"] += 1
+            else:
+                summary["negative"] += 1
+        return summary
+    
+
+laptop = ProductWithReviews("P001", "Gaming Laptop",
+1200, 10, "Electronics")
+mouse = ProductWithReviews("P002", "Wireless Mouse",
+25, 50, "Accessories")
+print(laptop)
+
+
+
+print(f"Laptop available: {laptop.is_available}")
+
+
